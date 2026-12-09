@@ -1,0 +1,6 @@
+# OpenSSL's Configure reads local target settings on all build hosts.
+# openssl-sys tracks OPENSSL_NO_VENDOR, but not OPENSSL_LOCAL_CONFIG_DIR.
+# Clean openssl-sys in both target directories after changing the .conf file.
+[env]
+OPENSSL_LOCAL_CONFIG_DIR = { value = ".cargo/openssl", relative = true }
+OPENSSL_NO_VENDOR = "0"

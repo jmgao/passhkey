@@ -1,0 +1,51 @@
+[package]
+name = "passhkey-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[example]]
+name = "workflow_bench"
+required-features = ["bluetooth"]
+
+[features]
+default = ["bluetooth"]
+bluetooth = []
+relay = ["dep:tokio-tungstenite", "dep:futures-util", "https"]
+https = [
+    "dep:hyper", "dep:hyper-util", "dep:hyper-openssl", "dep:http-body-util",
+    "dep:tower-service", "dep:webpki-root-certs", "dep:tokio",
+]
+
+[dependencies]
+base64.workspace = true
+anyhow.workspace = true
+hex.workspace = true
+futures-util = { workspace = true, optional = true, features = ["sink"] }
+tokio-tungstenite = { workspace = true, optional = true }
+passhkey-crypto.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }
+url.workspace = true
+zeroize.workspace = true
+
+# Native TLS, pairing QRs and compressed key lists are not built into the Worker.
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+openssl.workspace = true
+openssl-sys.workspace = true
+foreign-types.workspace = true
+hyper = { version = "1", features = ["client", "http1"], optional = true }
+hyper-util = { version = "0.1", features = ["client-legacy", "tokio", "http1"], optional = true }
+hyper-openssl = { version = "0.10.3", features = ["client-legacy", "tokio"], optional = true }
+http-body-util = { version = "0.1", optional = true }
+tower-service = { version = "0.3", optional = true }
+webpki-root-certs = { version = "1.0.12", optional = true }
+zstd.workspace = true
+
+[dev-dependencies]
+ssh-key.workspace = true
+getrandom.workspace = true

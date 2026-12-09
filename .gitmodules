@@ -1,0 +1,4 @@
+[submodule "vendor/ssh-key"]
+	path = vendor/ssh-key
+	url = https://github.com/jmgao/SSH
+	branch = rsa-16384

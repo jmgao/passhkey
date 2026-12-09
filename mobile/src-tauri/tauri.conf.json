@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Passhkey",
+  "version": "0.1.0",
+  "identifier": "dev.jmgao.passhkey",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Passhkey",
+        "width": 420,
+        "height": 840
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [],
+    "android": {
+      "minSdkVersion": 31
+    }
+  }
+}

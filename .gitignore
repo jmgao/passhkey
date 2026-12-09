@@ -1,0 +1,18 @@
+target/
+
+node_modules/
+__pycache__/
+
+# Android signing keys
+*.p12
+*.jks
+*.keystore
+
+/mobile/dist/
+/mobile/src-tauri/gen/
+
+# Deployment-specific Firebase app configuration and local wake service state
+google-services.json
+wake.db
+wake.db-wal
+wake.db-shm

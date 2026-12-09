@@ -1,0 +1,65 @@
+[package]
+name = "passhkey"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "passhkey"
+path = "src/main.rs"
+
+[features]
+default = ["bluetooth", "relay"]
+bluetooth = ["dep:btleplug", "dep:futures-util", "dep:uuid", "dep:windows", "passhkey-protocol/bluetooth"]
+relay = ["passhkey-protocol/relay"]
+
+[dependencies]
+anyhow.workspace = true
+base64.workspace = true
+btleplug = { workspace = true, optional = true }
+clap.workspace = true
+directories.workspace = true
+futures-util = { workspace = true, optional = true }
+getrandom.workspace = true
+hex.workspace = true
+hostname.workspace = true
+p384 = { workspace = true, features = ["pkcs8"] }
+passhkey-crypto.workspace = true
+passhkey-protocol = { workspace = true, features = ["https"] }
+qrcode.workspace = true
+openssl.workspace = true
+openssl-sys.workspace = true
+foreign-types.workspace = true
+rpassword = "7"
+rsa = { workspace = true, features = ["encoding", "getrandom"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ssh-key = { workspace = true, features = ["encryption"] }
+tokio.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid = { workspace = true, optional = true }
+whoami = { version = "2.1", default-features = false, features = ["std"] }
+yasna = "0.5"
+zeroize.workspace = true
+
+[dev-dependencies]
+sha1 = "0.11"
+aes-gcm = { version = "0.11", features = ["zeroize"] }
+uuid.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+socket2 = "0.6"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { optional = true, version = "0.62", features = [
+    "Devices_Bluetooth",
+    "Devices_Bluetooth_GenericAttributeProfile",
+    "Foundation",
+    "Foundation_Collections",
+    "Storage_Streams",
+] }

@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+dist/
+build/
+*.pem
+*.key
+*firebase-adminsdk*.json
+*service-account*.json

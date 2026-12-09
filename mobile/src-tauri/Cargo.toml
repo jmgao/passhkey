@@ -1,0 +1,57 @@
+[package]
+name = "passhkey-mobile"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "passhkey_mobile_lib"
+# An rlib in this list prevents Cargo from applying fat LTO to the Android .so.
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "passhkey-mobile"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.release]
+lto = "fat"
+
+# Gradle may package the Rust .so verbatim, including the full symbol table.
+[profile.release.package.passhkey-mobile]
+strip = "symbols"
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+hex = "0.4"
+icu_properties = "2"
+passhkey-crypto = { path = "../../crates/passhkey-crypto" }
+passhkey-protocol = { path = "../../crates/passhkey-protocol", features = ["relay"] }
+sha2 = "0.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rmp-serde = "1.3"
+tauri = { version = "2", features = [] }
+tauri-plugin-passhkey = { path = "../plugins/tauri-plugin-passhkey" }
+tokio = { version = "1.44", features = ["sync", "time", "rt-multi-thread"] }
+zeroize = "1.8"
+
+[dev-dependencies]
+ssh-key = { version = "0.8.0-rc.0", path = "../../vendor/ssh-key/ssh-key", default-features = false, features = ["ed25519"] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[profile.dev.package.ml-dsa]
+opt-level = 3
+[profile.dev.package.p384]
+opt-level = 3
+[profile.dev.package.ed25519-dalek]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3
