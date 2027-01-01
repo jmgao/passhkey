@@ -276,14 +276,16 @@ describe("browser", { skip: skipBrowser }, () => {
     assert.deepEqual(await updates(), [true, false]);
   });
 
-  test("hybrid P-384 has no sealed classical fallback and is labeled unreleased", async (t) => {
+  test("hybrid P-384 has no sealed classical fallback and requires OpenSSH 10.7+", async (t) => {
     const page = await openApp(t);
     await page.click("#btn-keys-add");
     await page.waitForFunction(() => !document.querySelector('[data-select-alg="ml_dsa87_p384"] .alg-pill.muted'));
-    const pill = (alg, idx) => page.locator(`[data-select-alg="${alg}"] .alg-pill`).nth(idx).textContent();
-    assert.equal(await pill("ml_dsa87_p384", 1), "Software-only");
-    assert.equal(await pill("ml_dsa44_ed25519", 1), "CPU (Sealed)");
-    assert.equal(await pill("ml_dsa87_p384", 2), "Unreleased OpenSSH");
+    const pill = (alg, idx) => page.locator(`[data-select-alg="${alg}"] .alg-pill`).nth(idx);
+    assert.equal(await pill("ml_dsa87_p384", 1).textContent(), "Software-only");
+    assert.equal(await pill("ml_dsa44_ed25519", 1).textContent(), "CPU (Sealed)");
+    assert.equal(await pill("ml_dsa87_p384", 2).textContent(), "OpenSSH 10.7+");
+    assert.match(await pill("ml_dsa87_p384", 2).getAttribute("class"), /\byellow\b/);
+    assert.equal(await pill("ml_dsa44_ed25519", 2).textContent(), "OpenSSH 10.6+");
   });
 
   test("hybrid HSM badge matches weakerSecurityLevel and pills do not clip at 360px", async (t) => {

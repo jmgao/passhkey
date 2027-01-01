@@ -262,7 +262,7 @@ fn openssh_generated_mldsa44_ed25519_verified_by_passhkey() {
 }
 
 #[test]
-fn experimental_mldsa87_p384_and_der_assembly() {
+fn mldsa87_p384_and_der_assembly() {
     let kp = SoftwareKeyPair::generate(SshKeyAlgorithm::MlDsa87P384).unwrap();
     let pk = kp.public_key().unwrap();
     let pk_blob = pk.to_ssh_blob();

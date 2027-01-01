@@ -5,7 +5,7 @@
 //! - `ssh-ed25519`
 //! - `ecdsa-sha2-nistp384`
 //! - `ssh-rsa` (3072- and 4096-bit)
-//! - `ssh-mldsa87-p384` (experimental)
+//! - `ssh-mldsa87-p384`
 //!
 //! Host verification for `session-bind@openssh.com` also supports `ecdsa-sha2-nistp256`
 //! and `ssh-rsa` with 2048–16384-bit moduli.
@@ -98,10 +98,6 @@ impl SshKeyAlgorithm {
                 MAX_ERROR_FIELD_BYTES,
             ))),
         }
-    }
-
-    pub fn is_experimental(self) -> bool {
-        matches!(self, Self::MlDsa87P384)
     }
 }
 

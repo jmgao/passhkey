@@ -176,14 +176,14 @@ const ALGORITHM_SPECS: Record<SshKeyAlgorithm, AlgorithmSpec> = {
     sshName: "ssh-mldsa87-p384",
     strengthLabel: "PQ Level 5",
     strengthTone: "green",
-    compatLabel: "Unreleased OpenSSH",
-    compatTone: "orange",
+    compatLabel: "OpenSSH 10.7+",
+    compatTone: "yellow",
   },
   ml_dsa44_ed25519: {
     sshName: "ssh-mldsa44-ed25519",
     strengthLabel: "PQ Level 2",
     strengthTone: "light-green",
-    compatLabel: "OpenSSH 10.6",
+    compatLabel: "OpenSSH 10.6+",
     compatTone: "yellow",
   },
   ecdsa_p384: {
